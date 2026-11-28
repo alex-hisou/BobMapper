@@ -333,18 +333,6 @@ namespace BobMapper.Model
             {
                 SelectObject(sender);
             }
-            if (CurrentSelections.SelectedTool == Tools.ChangeFloor && sender is Floor)
-            {
-                Floor floor = (Floor)sender;
-                string validFloorTexture = ValidateTexture(CurrentSelections.SelectedTexture, TextureType.Floor, CurrentMapProperties.Tileset, false);
-                if (CurrentSelections.SelectedTexture != validFloorTexture)
-                {
-                    SystemSounds.Exclamation.Play();
-                    return;
-                }
-                floor.Texture1 = CurrentSelections.SelectedTexture;
-                floor.SetOpacity(CurrentMapProperties.IsApartment);
-            }
         }
 
         [RelayCommand]

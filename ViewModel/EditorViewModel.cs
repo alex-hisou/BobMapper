@@ -220,7 +220,7 @@ namespace BobMapper.ViewModel
 
         public void ClickEmpty(Coordinate placementPos)
         {
-            if(PlaceObjectPreviewData.IsTwoPointVisible)
+            if(PlaceObjectPreviewData.IsTwoPointVisible || CurrentSelections.SelectedTool == Tools.ChangeFloor)
             {
                 PlaceObjectPreviewData.IsDragging = true;
                 return;
@@ -233,6 +233,14 @@ namespace BobMapper.ViewModel
 
         public void MoveMouse(Coordinate mousePos)
         {
+            if (CurrentSelections.SelectedTool == Tools.ChangeFloor && PlaceObjectPreviewData.IsDragging)
+            {
+                float unsnappedX = (mousePos.XPos - CurrentViewportData.CameraX) / (float)CurrentViewportData.ZoomX;
+                float unsnappedY = (mousePos.YPos + CurrentViewportData.CameraY) / (float)CurrentViewportData.ZoomX;
+                SnapCoordinate snapCoordinate = SnapCoordinate.UnsnappedCoordinateFactory(unsnappedX, unsnappedY);
+                SetFloor(snapCoordinate);
+                //Figure out position of floor tile and change it
+            }
             if (PlaceObjectPreviewData.IsTwoPointVisible)
             {
                 float unsnappedX = (mousePos.XPos - CurrentViewportData.CameraX) / (float)CurrentViewportData.ZoomX;
@@ -249,9 +257,30 @@ namespace BobMapper.ViewModel
             }
         }
 
+        public void SetFloor(SnapCoordinate position)
+        {
+            int column = 0;
+            int row = 1;
+            //if(row or column > collection index)
+            //return
+            Floor floor = CurrentObjectCollection.CurrentFloors[column].ElementAt(row);
+            string validFloorTexture = ValidateTexture(CurrentSelections.SelectedTexture, TextureType.Floor, CurrentMapProperties.Tileset, false);
+            if (CurrentSelections.SelectedTexture != validFloorTexture)
+            {
+                SystemSounds.Exclamation.Play();
+                return;
+            }
+            floor.Texture1 = CurrentSelections.SelectedTexture;
+            floor.SetOpacity(CurrentMapProperties.IsApartment);
+        }
+
         [RelayCommand]
         public void ReleaseMouse()
         {
+            if (CurrentSelections.SelectedTool == Tools.ChangeFloor)
+            {
+                PlaceObjectPreviewData.IsDragging = false;
+            }
             if (!PlaceObjectPreviewData.IsTwoPointVisible)
                 return;
             SnapCoordinate startCoordinate = new(PlaceObjectPreviewData.StartCoordinate.SnappedXPos, PlaceObjectPreviewData.StartCoordinate.SnappedYPos);

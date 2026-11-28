@@ -30,6 +30,30 @@ namespace BobMapper.ViewModel
             set { colourBrush = value; OnPropertyChanged(); }
         }
 
+        private byte red;
+
+        public byte Red
+        {
+            get { return red; }
+            set { red = value; OnPropertyChanged(); UpdateColour(); }
+        }
+
+        private byte green;
+
+        public byte Green
+        {
+            get { return green; }
+            set { green = value; OnPropertyChanged(); UpdateColour(); }
+        }
+
+        private byte blue;
+
+        public byte Blue
+        {
+            get { return blue; }
+            set { blue = value; OnPropertyChanged(); UpdateColour(); }
+        }
+
         private int duration;
 
         public int Duration
@@ -73,6 +97,13 @@ namespace BobMapper.ViewModel
             ColourBrush = (SolidColorBrush)converter.ConvertFromString(cable.ColourHex);
             Coordinates.CollectionChanged += (_, _) => PointsVersion++;
             Duration = cable.Duration;
+        }
+
+        public void UpdateColour()
+        {
+            Color color = new();
+            color.R = Red; color.G = Green; color.B = Blue;
+            ColourBrush = new(color);
         }
 
         public static ObservableCollection<CableViewModel> CableViewModelFactory(List<Cable> cables)
