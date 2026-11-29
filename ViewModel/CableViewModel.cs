@@ -91,18 +91,24 @@ namespace BobMapper.ViewModel
 
         public CableViewModel(Cable cable)
         {
-            
+            StartButton = cable.StartButton;
             Coordinates = new ObservableCollection<SnapCoordinate>(cable.Coordinates);
             BrushConverter converter = new BrushConverter();
             ColourBrush = (SolidColorBrush)converter.ConvertFromString(cable.ColourHex);
             Coordinates.CollectionChanged += (_, _) => PointsVersion++;
             Duration = cable.Duration;
+            red = ColourBrush.Color.R;
+            green = ColourBrush.Color.G;
+            blue = ColourBrush.Color.B;
         }
 
         public void UpdateColour()
         {
             Color color = new();
-            color.R = Red; color.G = Green; color.B = Blue;
+            color.A = 255;
+            color.R = red;
+            color.G = green;
+            color.B = blue;
             ColourBrush = new(color);
         }
 

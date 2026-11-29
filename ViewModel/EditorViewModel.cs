@@ -223,6 +223,7 @@ namespace BobMapper.ViewModel
             if(PlaceObjectPreviewData.IsTwoPointVisible || CurrentSelections.SelectedTool == Tools.ChangeFloor)
             {
                 PlaceObjectPreviewData.IsDragging = true;
+                MoveMouse(placementPos);
                 return;
             }
             float unsnappedX = (placementPos.XPos - CurrentViewportData.CameraX) / (float)CurrentViewportData.ZoomX;
@@ -237,9 +238,10 @@ namespace BobMapper.ViewModel
             {
                 float unsnappedX = (mousePos.XPos - CurrentViewportData.CameraX) / (float)CurrentViewportData.ZoomX;
                 float unsnappedY = (mousePos.YPos + CurrentViewportData.CameraY) / (float)CurrentViewportData.ZoomX;
-                SnapCoordinate snapCoordinate = SnapCoordinate.UnsnappedCoordinateFactory(unsnappedX, unsnappedY);
+                float snappedX = (float)Math.Floor((double)(unsnappedX / 64));
+                float snappedY = (float)Math.Floor((double)(unsnappedY / 64));
+                SnapCoordinate snapCoordinate = new(snappedX, snappedY);
                 SetFloor(snapCoordinate);
-                //Figure out position of floor tile and change it
             }
             if (PlaceObjectPreviewData.IsTwoPointVisible)
             {
@@ -259,11 +261,18 @@ namespace BobMapper.ViewModel
 
         public void SetFloor(SnapCoordinate position)
         {
-            int column = 0;
-            int row = 1;
-            //if(row or column > collection index)
-            //return
-            Floor floor = CurrentObjectCollection.CurrentFloors[column].ElementAt(row);
+            int column = (int)position.SnappedYPos;
+            int row = (int)position.SnappedXPos;
+            //Height Snapped and divided in two to get it into a positive int
+            column += CurrentMap.mapProperties.Height / 128;
+            row += CurrentMap.mapProperties.Width / 128;
+            if (column < 0 || row < 0)
+                return;
+            if (CurrentObjectCollection.CurrentFloors.Count < row + 1)
+                return;
+            if (CurrentObjectCollection.CurrentFloors[0].Count < column + 1)
+                return;
+            Floor floor = CurrentObjectCollection.CurrentFloors[row].ElementAt(column);
             string validFloorTexture = ValidateTexture(CurrentSelections.SelectedTexture, TextureType.Floor, CurrentMapProperties.Tileset, false);
             if (CurrentSelections.SelectedTexture != validFloorTexture)
             {
