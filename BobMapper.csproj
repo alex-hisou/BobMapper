@@ -206,6 +206,16 @@
     <None Remove="Resources\FloorTextures\Floor_WhiteTiles.png" />
     <None Remove="Resources\FloorTextures\Floor_wood_a.png" />
     <None Remove="Resources\FloorTextures\Floor_wood_b.png" />
+    <None Remove="Resources\FloorTextures\Floor_wstonegrass_centre_core.png" />
+    <None Remove="Resources\FloorTextures\Floor_wstonegrass_corner.png" />
+    <None Remove="Resources\FloorTextures\Floor_wstonegrass_corner_w.png" />
+    <None Remove="Resources\FloorTextures\Floor_wstonegrass_edge.png" />
+    <None Remove="Resources\FloorTextures\Floor_wstonegrass_in_corner.png" />
+    <None Remove="Resources\FloorTextures\Floor_wstonegrass_in_corner_w.png" />
+    <None Remove="Resources\FloorTextures\Floor_wstonegrass_out_c.png" />
+    <None Remove="Resources\FloorTextures\Floor_wstonegrass_out_c_w.png" />
+    <None Remove="Resources\FloorTextures\Floor_wstonegrass_side.png" />
+    <None Remove="Resources\FloorTextures\Floor_wstonegrass_side_w.png" />
     <None Remove="Resources\FloorTextures\Floor_wstone_centre.png" />
     <None Remove="Resources\FloorTextures\Floor_wstone_centre_core.png" />
     <None Remove="Resources\FloorTextures\Floor_wstone_corner.png" />
@@ -1808,6 +1818,16 @@
     <Resource Include="Resources\FloorTextures\Floor_wood_b.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
+    <Resource Include="Resources\FloorTextures\Floor_wstonegrass_centre_core.png" />
+    <Resource Include="Resources\FloorTextures\Floor_wstonegrass_corner.png" />
+    <Resource Include="Resources\FloorTextures\Floor_wstonegrass_corner_w.png" />
+    <Resource Include="Resources\FloorTextures\Floor_wstonegrass_edge.png" />
+    <Resource Include="Resources\FloorTextures\Floor_wstonegrass_in_corner.png" />
+    <Resource Include="Resources\FloorTextures\Floor_wstonegrass_in_corner_w.png" />
+    <Resource Include="Resources\FloorTextures\Floor_wstonegrass_out_c.png" />
+    <Resource Include="Resources\FloorTextures\Floor_wstonegrass_out_c_w.png" />
+    <Resource Include="Resources\FloorTextures\Floor_wstonegrass_side.png" />
+    <Resource Include="Resources\FloorTextures\Floor_wstonegrass_side_w.png" />
     <Resource Include="Resources\FloorTextures\Floor_wstone_centre.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>

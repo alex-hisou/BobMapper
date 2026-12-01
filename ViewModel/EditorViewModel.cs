@@ -160,6 +160,18 @@ namespace BobMapper.ViewModel
                 ShiftObjectCoordinates(door.Point1, northOffset, eastOffset, westOffset, southOffset);
                 ShiftObjectCoordinates(door.Point2, northOffset, eastOffset, westOffset, southOffset);
             }
+            foreach(CableViewModel cableViewModel in CurrentObjectCollection.CurrentCables)
+            {
+                foreach(SnapCoordinate snapCoordinate in cableViewModel.Coordinates)
+                {
+                    ShiftObjectCoordinates(snapCoordinate, northOffset, eastOffset,westOffset, southOffset);
+                }
+                //Stupid way to force an update
+                int lastElement = cableViewModel.Coordinates.Count - 1;
+                SnapCoordinate lastCoordinate = cableViewModel.Coordinates[lastElement];
+                cableViewModel.Coordinates.Remove(lastCoordinate);
+                cableViewModel.Coordinates.Add(lastCoordinate);
+            }
             foreach(ExitZone exitZone in CurrentObjectCollection.CurrentExitZones)
             {
                 ShiftObjectCoordinates(exitZone.Point1, northOffset, eastOffset, westOffset, southOffset);

@@ -521,7 +521,7 @@
             <!-- BAD CANVAS CODE AHEAD -->
             <ScrollViewer HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden" HorizontalContentAlignment="Center"
                           VerticalContentAlignment="Center" Background="{DynamicResource Brush.Canvas}" Focusable="False"
-                          PreviewMouseDown="ClickEmpty" MouseMove="MoveMouse" x:Name="ScrollPlane">
+                          PreviewMouseLeftButtonDown="ClickEmpty" MouseMove="MoveMouse" x:Name="ScrollPlane">
                 <i:Interaction.Triggers>
                     <i:EventTrigger EventName="MouseLeftButtonUp">
                         <i:InvokeCommandAction Command="{Binding ReleaseMouseCommand}"/>
