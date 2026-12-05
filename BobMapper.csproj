@@ -206,6 +206,16 @@
     <None Remove="Resources\FloorTextures\Floor_WhiteTiles.png" />
     <None Remove="Resources\FloorTextures\Floor_wood_a.png" />
     <None Remove="Resources\FloorTextures\Floor_wood_b.png" />
+    <None Remove="Resources\FloorTextures\Floor_wstonegrass_centre_core.png" />
+    <None Remove="Resources\FloorTextures\Floor_wstonegrass_corner.png" />
+    <None Remove="Resources\FloorTextures\Floor_wstonegrass_corner_w.png" />
+    <None Remove="Resources\FloorTextures\Floor_wstonegrass_edge.png" />
+    <None Remove="Resources\FloorTextures\Floor_wstonegrass_in_corner.png" />
+    <None Remove="Resources\FloorTextures\Floor_wstonegrass_in_corner_w.png" />
+    <None Remove="Resources\FloorTextures\Floor_wstonegrass_out_c.png" />
+    <None Remove="Resources\FloorTextures\Floor_wstonegrass_out_c_w.png" />
+    <None Remove="Resources\FloorTextures\Floor_wstonegrass_side.png" />
+    <None Remove="Resources\FloorTextures\Floor_wstonegrass_side_w.png" />
     <None Remove="Resources\FloorTextures\Floor_wstone_centre.png" />
     <None Remove="Resources\FloorTextures\Floor_wstone_centre_core.png" />
     <None Remove="Resources\FloorTextures\Floor_wstone_corner.png" />
@@ -1075,6 +1085,7 @@
     <None Remove="Resources\DoorTextures\Fence_White.png" />
     <None Remove="Resources\DoorTextures\Window.png" />
     <None Remove="Resources\DoorTextures\WindowTop.png" />
+    <None Remove="Resources\UI\AddCableTool.png" />
     <None Remove="Resources\UI\AddDoorTool.png" />
     <None Remove="Resources\UI\AddFloorTool.png" />
     <None Remove="Resources\UI\AddLootTool.png" />
@@ -1083,6 +1094,7 @@
     <None Remove="Resources\UI\AddPathTool.png" />
     <None Remove="Resources\UI\AddPropTool.png" />
     <None Remove="Resources\UI\AddWallTool.png" />
+    <None Remove="Resources\UI\Banner-Dark.png" />
     <None Remove="Resources\UI\Banner.png" />
     <None Remove="Resources\UI\MoveTool.png" />
     <None Remove="Resources\UI\RotateTool.png" />
@@ -1267,6 +1279,10 @@
     <None Remove="Resources\WallTextures\Wall_wending_side.png" />
     <None Remove="Resources\WallTextures\Wall_wood_1.png" />
     <None Remove="Resources\WallTextures\Wall_wood_2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Page Remove="View\Themes\Classic.xaml" />
+    <Page Remove="View\Themes\Dark.xaml" />
   </ItemGroup>
   <ItemGroup>
     <BootstrapperPackage Include=".NETFramework,Version=v4.8">
@@ -1803,6 +1819,16 @@
     <Resource Include="Resources\FloorTextures\Floor_wood_b.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
+    <Resource Include="Resources\FloorTextures\Floor_wstonegrass_centre_core.png" />
+    <Resource Include="Resources\FloorTextures\Floor_wstonegrass_corner.png" />
+    <Resource Include="Resources\FloorTextures\Floor_wstonegrass_corner_w.png" />
+    <Resource Include="Resources\FloorTextures\Floor_wstonegrass_edge.png" />
+    <Resource Include="Resources\FloorTextures\Floor_wstonegrass_in_corner.png" />
+    <Resource Include="Resources\FloorTextures\Floor_wstonegrass_in_corner_w.png" />
+    <Resource Include="Resources\FloorTextures\Floor_wstonegrass_out_c.png" />
+    <Resource Include="Resources\FloorTextures\Floor_wstonegrass_out_c_w.png" />
+    <Resource Include="Resources\FloorTextures\Floor_wstonegrass_side.png" />
+    <Resource Include="Resources\FloorTextures\Floor_wstonegrass_side_w.png" />
     <Resource Include="Resources\FloorTextures\Floor_wstone_centre.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
@@ -2736,12 +2762,14 @@
     <Resource Include="Resources\DoorTextures\Door_Store.png" />
     <Resource Include="Resources\DoorTextures\Door_White.png" />
     <Resource Include="Resources\DoorTextures\Door_Yellow.png" />
+    <Resource Include="Resources\UI\AddCableTool.png" />
     <Resource Include="Resources\UI\AddDoorTool.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Resources\UI\AddLootTool.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
+    <Resource Include="Resources\UI\Banner-Dark.png" />
     <Resource Include="Resources\UI\Banner.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Resource>
@@ -2936,6 +2964,8 @@
     <Resource Include="Resources\WallTextures\Wall_wending_side.png" />
     <Resource Include="Resources\WallTextures\Wall_wood_1.png" />
     <Resource Include="Resources\WallTextures\Wall_wood_2.png" />
+    <Resource Include="View\Themes\Classic.xaml" />
+    <Resource Include="View\Themes\Dark.xaml" />
   </ItemGroup>
   <ItemGroup>
     <Compile Update="Properties\Settings.Designer.cs">

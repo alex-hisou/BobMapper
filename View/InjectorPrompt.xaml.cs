@@ -23,15 +23,13 @@ namespace BobMapper.View
     {
         Array chapters => Enum.GetValues(typeof(Map.Chapter));
 
+        Array levels = new int[] { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 };
+
         public InjectorPrompt()
         {
             InitializeComponent();
             ChapterComboBox.ItemsSource = chapters;
-        }
-
-        private void TextBox_PreviewTextInput(object sender, TextCompositionEventArgs e)
-        {
-            e.Handled = Regex.IsMatch(e.Text, "[^0-9]");
+            LevelNumber.ItemsSource = levels;
         }
 
         public event EventHandler<MapManager.LevelInjectPromptEventArgs> ConfirmationComplete;
@@ -41,7 +39,7 @@ namespace BobMapper.View
             //What a mouthful
             MapManager.LevelInjectPromptEventArgs eventArgs = new MapManager.LevelInjectPromptEventArgs();
             eventArgs.Chapter = (Map.Chapter)ChapterComboBox.SelectedItem;
-            eventArgs.Level = int.Parse(LevelNumber.Text);
+            eventArgs.Level = LevelNumber.SelectedIndex + 1;
             ConfirmationComplete?.Invoke(this, eventArgs);
             this.Close();
         }

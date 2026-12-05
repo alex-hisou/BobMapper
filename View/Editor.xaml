@@ -23,11 +23,6 @@
                 <x:Type Type="{x:Type local:Tools}"/>
             </ObjectDataProvider.MethodParameters>
         </ObjectDataProvider>
-        <ObjectDataProvider x:Key="TextureTypes" ObjectType="{x:Type s:Enum}" MethodName="GetValues">
-            <ObjectDataProvider.MethodParameters>
-                <x:Type Type="{x:Type local:Tools}"/>
-            </ObjectDataProvider.MethodParameters>
-        </ObjectDataProvider>
         <services:EnumBoolConverter x:Key="EnumBoolConvert"/>
         <services:SelectedObjectVisibilityConverter x:Key="SelectedObjectConvert"/>
         <services:SnapCoordinateListToPathConverter x:Key="SnapCoordinatePathConvert"/>
@@ -91,7 +86,7 @@
         <DockPanel Background="SlateGray">
             <Menu DockPanel.Dock="Top" Width="auto" Height="20">
                 <MenuItem Header="File">
-                    <MenuItem Header="New Project" Click="NewProject"/>
+                    <MenuItem Header="New Project" Click="NewProject" Margin="2,2,20,2"/>
                     <MenuItem Header="Open Project" Click="OpenProject"/>
                     <Separator/>
                     <MenuItem Header="Save" Command="{Binding SaveCommand}" CommandParameter="{StaticResource False}"/>
@@ -101,13 +96,13 @@
                 <MenuItem Header="Edit">
                     <MenuItem Header="Map Properties" Click="MapPropertiesClick"/>
                     <MenuItem Header="Additional Exit Areas" Click="ExitAreasOpen"/>
-                    <MenuItem Header="Expand or Contract Map" Click="ExpandOrContractOpen"/>
-                    <MenuItem Header="Object list" IsEnabled="False"/>
+                    <MenuItem Header="Expand or Contract Map" Click="ExpandOrContractOpen" Margin="2,2,20,2"/>
+                    <MenuItem Header="Object list" Click="ObjectListOpen"/>
                     <Separator/>
                     <MenuItem Header="Prefrences" Click="PrefrencesClick"/>
                 </MenuItem>
                 <MenuItem Header="Tools">
-                    <MenuItem Header="Dialogue Editor" IsEnabled="False"/>
+                    <MenuItem Header="Dialogue Editor" IsEnabled="False" Margin="2,2,20,2"/>
                 </MenuItem>
                 <MenuItem Header="Inject">
                     <MenuItem Header="(LEGACY) Compile to" Command="{Binding CompileCommand}"></MenuItem>
@@ -115,10 +110,10 @@
                     <MenuItem Header="Inject and Play (Steam)" Command="{Binding SteamInjectCommand}"></MenuItem>
                     <MenuItem Header="Inject and Make APK (Android)" Command="{Binding InjectCommand}" CommandParameter="{StaticResource True}"/>
                     <Separator/>
-                    <MenuItem Header="Download Android Moddable zip" Click="DownloadZip"/>
+                    <MenuItem Header="Download Android Moddable zip" Click="DownloadZip" Margin="2,2,20,2"/>
                 </MenuItem>
                 <MenuItem Header="Help">
-                    <MenuItem Header="Shortcuts" Click="ShortcutListOpen"/>
+                    <MenuItem Header="Shortcuts" Click="ShortcutListOpen" Margin="2,2,20,2"/>
                     <MenuItem Header="About" Click="AboutOpen"/>
                 </MenuItem>
             </Menu>
@@ -205,7 +200,7 @@
                     Command="{Binding SelectToolCommand}" 
                     CommandParameter="{x:Static local:Tools.AddCable}">
                     <MenuItem.Icon>
-                        <Image Source="/Resources/UI/AddMiscTool.png"/>
+                        <Image Source="/Resources/UI/AddCableTool.png"/>
                     </MenuItem.Icon>
                 </MenuItem>
                 <Menu.ItemsPanel>
@@ -214,18 +209,19 @@
                     </ItemsPanelTemplate>
                 </Menu.ItemsPanel>
             </Menu>
-            <StackPanel DockPanel.Dock="Right" Width="300" Height="auto" HorizontalAlignment="Right" Background="LightGray">
+            <StackPanel DockPanel.Dock="Right" Width="300" Height="auto" HorizontalAlignment="Right" Background="{DynamicResource Brush.BackgroundSecondary}">
                 <StackPanel Orientation="Horizontal">
                     <Expander IsExpanded="True">
                         <WrapPanel Orientation="Horizontal" Width="300">
-                            <CheckBox Content="Walls" IsChecked="{Binding CurrentLayerData.WallsVisible}" Margin="10,5,10,10" Width="100"/>
-                            <CheckBox Content="Props" IsChecked="{Binding CurrentLayerData.PropsVisible}" Margin="10,5,10,10" Width="100"/>
-                            <CheckBox Content="NPCs" IsChecked="{Binding CurrentLayerData.NPCsVisible}" Margin="10,5,10,10" Width="100"/>
-                            <CheckBox Content="Paths" IsChecked="{Binding CurrentLayerData.PathPointsVisible}" Margin="10,5,10,10" Width="100"/>
-                            <CheckBox Content="Floor" IsChecked="{Binding CurrentLayerData.FloorsVisible}" Margin="10,5,10,10" Width="100"/>
-                            <CheckBox Content="Miscs" IsChecked="{Binding CurrentLayerData.MiscsVisible}" Margin="10,5,10,10" Width="100"/>
-                            <CheckBox Content="Doors" IsChecked="{Binding CurrentLayerData.DoorsVisible}" Margin="10,5,10,10" Width="100"/>
-                            <CheckBox Content="Loots" IsChecked="{Binding CurrentLayerData.LootsVisible}" Margin="10,5,10,10" Width="100"/>
+                            <CheckBox Content="Walls" IsChecked="{Binding CurrentLayerData.WallsVisible}" Margin="10,5,10,10" Width="80"/>
+                            <CheckBox Content="Props" IsChecked="{Binding CurrentLayerData.PropsVisible}" Margin="10,5,10,10" Width="80"/>
+                            <CheckBox Content="NPCs" IsChecked="{Binding CurrentLayerData.NPCsVisible}" Margin="10,5,10,10" Width="80"/>
+                            <CheckBox Content="Paths" IsChecked="{Binding CurrentLayerData.PathPointsVisible}" Margin="10,5,10,10" Width="80"/>
+                            <CheckBox Content="Floor" IsChecked="{Binding CurrentLayerData.FloorsVisible}" Margin="10,5,10,10" Width="80"/>
+                            <CheckBox Content="Miscs" IsChecked="{Binding CurrentLayerData.MiscsVisible}" Margin="10,5,10,10" Width="80"/>
+                            <CheckBox Content="Doors" IsChecked="{Binding CurrentLayerData.DoorsVisible}" Margin="10,5,10,10" Width="80"/>
+                            <CheckBox Content="Loots" IsChecked="{Binding CurrentLayerData.LootsVisible}" Margin="10,5,10,10" Width="80"/>
+                            <CheckBox Content="Cables" IsChecked="{Binding CurrentLayerData.CablesVisible}" Margin="10,5,10,10" Width="80"/>
                         </WrapPanel>
                     </Expander>
                     <Label>Layers</Label>
@@ -398,7 +394,7 @@
                                             </Button>
                                             <Label Content="{Binding Texture2}"/>
                                             <Label Width="170">Wall Type:</Label>
-                                            <ComboBox ItemsSource="{Binding WallTypeValues}" SelectedItem="{Binding Type}"/>
+                                            <ComboBox ItemsSource="{Binding WallTypeValues}" SelectedItem="{Binding Type}" Width="100"/>
                                         </WrapPanel>
                                     </DataTemplate>
                                 </ContentControl.Resources>
@@ -464,7 +460,15 @@
                                         <WrapPanel Width="300">
                                             <Label Width="170" Height="30">Cable colour</Label>
                                             <Border Background="{Binding ColourBrush}" Width="200" Height="30"/>
-                                            <TextBox Text="{Binding ColourBrush, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Width="170" Height="30"/>
+                                            <Label Width="170" Height="30">Red</Label>
+                                            <TextBox Text="{Binding Red, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Width="170" Height="30"
+                                                     PreviewKeyDown="TextBox_PreviewKeyDown"/>
+                                            <Label Width="170" Height="30">Green</Label>
+                                            <TextBox Text="{Binding Green, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Width="170" Height="30"
+                                                     PreviewKeyDown="TextBox_PreviewKeyDown"/>
+                                            <Label Width="170" Height="30">Blue</Label>
+                                            <TextBox Text="{Binding Blue, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Width="170" Height="30"
+                                                     PreviewKeyDown="TextBox_PreviewKeyDown"/>
                                             <Label Width="170">Duration</Label>
                                             <TextBox Width="100" Height="20" Text="{Binding Duration, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" 
                                                 PreviewTextInput="TextBox_PreviewTextInput"
@@ -516,8 +520,8 @@
             </StackPanel>
             <!-- BAD CANVAS CODE AHEAD -->
             <ScrollViewer HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden" HorizontalContentAlignment="Center"
-                          VerticalContentAlignment="Center" Background="Gray" Focusable="False"
-                          PreviewMouseDown="ClickEmpty" MouseMove="MoveMouse" x:Name="ScrollPlane">
+                          VerticalContentAlignment="Center" Background="{DynamicResource Brush.Canvas}" Focusable="False"
+                          PreviewMouseLeftButtonDown="ClickEmpty" MouseMove="MoveMouse" x:Name="ScrollPlane">
                 <i:Interaction.Triggers>
                     <i:EventTrigger EventName="MouseLeftButtonUp">
                         <i:InvokeCommandAction Command="{Binding ReleaseMouseCommand}"/>
@@ -595,6 +599,20 @@
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate DataType="{x:Type vm:CableViewModel}">
                                     <Canvas>
+                                        <Path Stroke="Orange" StrokeThickness="8" IsHitTestVisible="False">
+                                            <Path.Visibility>
+                                                <MultiBinding Converter="{StaticResource SelectedObjectConvert}">
+                                                    <Binding/>
+                                                    <Binding Path="DataContext.CurrentSelections.SelectedCable" RelativeSource="{RelativeSource AncestorType=ScrollViewer}"/>
+                                                </MultiBinding>
+                                            </Path.Visibility>
+                                            <Path.Data>
+                                                <MultiBinding Converter="{StaticResource SnapCoordinatePathConvert}">
+                                                    <Binding Path="Coordinates" />
+                                                    <Binding Path="PointsVersion" />
+                                                </MultiBinding>
+                                            </Path.Data>
+                                        </Path>
                                         <Path Stroke="{Binding ColourBrush}" StrokeThickness="4">
                                             <i:Interaction.Triggers>
                                                 <i:EventTrigger EventName="MouseLeftButtonDown">

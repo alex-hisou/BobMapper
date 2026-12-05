@@ -160,6 +160,18 @@ namespace BobMapper.ViewModel
                 ShiftObjectCoordinates(door.Point1, northOffset, eastOffset, westOffset, southOffset);
                 ShiftObjectCoordinates(door.Point2, northOffset, eastOffset, westOffset, southOffset);
             }
+            foreach(CableViewModel cableViewModel in CurrentObjectCollection.CurrentCables)
+            {
+                foreach(SnapCoordinate snapCoordinate in cableViewModel.Coordinates)
+                {
+                    ShiftObjectCoordinates(snapCoordinate, northOffset, eastOffset,westOffset, southOffset);
+                }
+                //Stupid way to force an update
+                int lastElement = cableViewModel.Coordinates.Count - 1;
+                SnapCoordinate lastCoordinate = cableViewModel.Coordinates[lastElement];
+                cableViewModel.Coordinates.Remove(lastCoordinate);
+                cableViewModel.Coordinates.Add(lastCoordinate);
+            }
             foreach(ExitZone exitZone in CurrentObjectCollection.CurrentExitZones)
             {
                 ShiftObjectCoordinates(exitZone.Point1, northOffset, eastOffset, westOffset, southOffset);
@@ -220,9 +232,10 @@ namespace BobMapper.ViewModel
 
         public void ClickEmpty(Coordinate placementPos)
         {
-            if(PlaceObjectPreviewData.IsTwoPointVisible)
+            if(PlaceObjectPreviewData.IsTwoPointVisible || CurrentSelections.SelectedTool == Tools.ChangeFloor)
             {
                 PlaceObjectPreviewData.IsDragging = true;
+                MoveMouse(placementPos);
                 return;
             }
             float unsnappedX = (placementPos.XPos - CurrentViewportData.CameraX) / (float)CurrentViewportData.ZoomX;
@@ -233,6 +246,15 @@ namespace BobMapper.ViewModel
 
         public void MoveMouse(Coordinate mousePos)
         {
+            if (CurrentSelections.SelectedTool == Tools.ChangeFloor && PlaceObjectPreviewData.IsDragging)
+            {
+                float unsnappedX = (mousePos.XPos - CurrentViewportData.CameraX) / (float)CurrentViewportData.ZoomX;
+                float unsnappedY = (mousePos.YPos + CurrentViewportData.CameraY) / (float)CurrentViewportData.ZoomX;
+                float snappedX = (float)Math.Floor((double)(unsnappedX / 64));
+                float snappedY = (float)Math.Floor((double)(unsnappedY / 64));
+                SnapCoordinate snapCoordinate = new(snappedX, snappedY);
+                SetFloor(snapCoordinate);
+            }
             if (PlaceObjectPreviewData.IsTwoPointVisible)
             {
                 float unsnappedX = (mousePos.XPos - CurrentViewportData.CameraX) / (float)CurrentViewportData.ZoomX;
@@ -249,9 +271,37 @@ namespace BobMapper.ViewModel
             }
         }
 
+        public void SetFloor(SnapCoordinate position)
+        {
+            int column = (int)position.SnappedYPos;
+            int row = (int)position.SnappedXPos;
+            //Height Snapped and divided in two to get it into a positive int
+            column += CurrentMap.mapProperties.Height / 128;
+            row += CurrentMap.mapProperties.Width / 128;
+            if (column < 0 || row < 0)
+                return;
+            if (CurrentObjectCollection.CurrentFloors.Count < row + 1)
+                return;
+            if (CurrentObjectCollection.CurrentFloors[0].Count < column + 1)
+                return;
+            Floor floor = CurrentObjectCollection.CurrentFloors[row].ElementAt(column);
+            string validFloorTexture = ValidateTexture(CurrentSelections.SelectedTexture, TextureType.Floor, CurrentMapProperties.Tileset, false);
+            if (CurrentSelections.SelectedTexture != validFloorTexture)
+            {
+                SystemSounds.Exclamation.Play();
+                return;
+            }
+            floor.Texture1 = CurrentSelections.SelectedTexture;
+            floor.SetOpacity(CurrentMapProperties.IsApartment);
+        }
+
         [RelayCommand]
         public void ReleaseMouse()
         {
+            if (CurrentSelections.SelectedTool == Tools.ChangeFloor)
+            {
+                PlaceObjectPreviewData.IsDragging = false;
+            }
             if (!PlaceObjectPreviewData.IsTwoPointVisible)
                 return;
             SnapCoordinate startCoordinate = new(PlaceObjectPreviewData.StartCoordinate.SnappedXPos, PlaceObjectPreviewData.StartCoordinate.SnappedYPos);

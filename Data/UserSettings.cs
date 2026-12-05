@@ -6,6 +6,7 @@ using System.IO;
 using System.Threading.Tasks;
 using System.Text.Json;
 using BobMapper.Services;
+using BobMapper.Model;
 using System.Text.Json.Serialization;
 
 namespace BobMapper.Data
@@ -23,6 +24,9 @@ namespace BobMapper.Data
         [JsonInclude]
         public bool AutoSelect { get; set; } = true;
 
+        [JsonInclude]
+        public Themes SelectedTheme { get; set; }
+
         private static UserSettings instance;
 
         public static UserSettings Instance
@@ -38,10 +42,12 @@ namespace BobMapper.Data
         }
 
         [JsonConstructor]
-        public UserSettings(bool AutoSelect, string SteamResourcesDirectory)
+        public UserSettings(bool AutoSelect, string SteamResourcesDirectory, Themes selectedTheme)
         {
             this.AutoSelect = AutoSelect;
             this.SteamResourcesDirectory = SteamResourcesDirectory;
+            SelectedTheme = selectedTheme;
+            ThemeService.SetTheme(selectedTheme);
         }
 
         public void Save()
@@ -52,7 +58,7 @@ namespace BobMapper.Data
 
         private static UserSettings Load()
         {
-            UserSettings userSettings = new(true, null);
+            UserSettings userSettings = new(true, null, Themes.Classic);
             if (!Directory.Exists(dir))
                 Directory.CreateDirectory(dir);
             if (!File.Exists(settingsFile))
