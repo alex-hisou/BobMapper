@@ -1085,6 +1085,7 @@
     <None Remove="Resources\DoorTextures\Fence_White.png" />
     <None Remove="Resources\DoorTextures\Window.png" />
     <None Remove="Resources\DoorTextures\WindowTop.png" />
+    <None Remove="Resources\UI\AddCableTool.png" />
     <None Remove="Resources\UI\AddDoorTool.png" />
     <None Remove="Resources\UI\AddFloorTool.png" />
     <None Remove="Resources\UI\AddLootTool.png" />
@@ -2761,6 +2762,7 @@
     <Resource Include="Resources\DoorTextures\Door_Store.png" />
     <Resource Include="Resources\DoorTextures\Door_White.png" />
     <Resource Include="Resources\DoorTextures\Door_Yellow.png" />
+    <Resource Include="Resources\UI\AddCableTool.png" />
     <Resource Include="Resources\UI\AddDoorTool.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>

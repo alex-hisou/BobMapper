@@ -93,6 +93,8 @@ namespace BobMapper.Compiler
             cablesByteBuffer.AddRange(BitConverter.GetBytes(cablesCount));
             foreach (Cable cable in cables)
             {
+                if (cable.Coordinates.Count < 2)
+                    continue;
                 List<byte> currentCableOutput = new();
                 //Regex out #
                 string processedHex = Regex.Replace(cable.ColourHex, @"\W", "");

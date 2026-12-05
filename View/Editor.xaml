@@ -200,7 +200,7 @@
                     Command="{Binding SelectToolCommand}" 
                     CommandParameter="{x:Static local:Tools.AddCable}">
                     <MenuItem.Icon>
-                        <Image Source="/Resources/UI/AddMiscTool.png"/>
+                        <Image Source="/Resources/UI/AddCableTool.png"/>
                     </MenuItem.Icon>
                 </MenuItem>
                 <Menu.ItemsPanel>
@@ -599,6 +599,20 @@
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate DataType="{x:Type vm:CableViewModel}">
                                     <Canvas>
+                                        <Path Stroke="Orange" StrokeThickness="8" IsHitTestVisible="False">
+                                            <Path.Visibility>
+                                                <MultiBinding Converter="{StaticResource SelectedObjectConvert}">
+                                                    <Binding/>
+                                                    <Binding Path="DataContext.CurrentSelections.SelectedCable" RelativeSource="{RelativeSource AncestorType=ScrollViewer}"/>
+                                                </MultiBinding>
+                                            </Path.Visibility>
+                                            <Path.Data>
+                                                <MultiBinding Converter="{StaticResource SnapCoordinatePathConvert}">
+                                                    <Binding Path="Coordinates" />
+                                                    <Binding Path="PointsVersion" />
+                                                </MultiBinding>
+                                            </Path.Data>
+                                        </Path>
                                         <Path Stroke="{Binding ColourBrush}" StrokeThickness="4">
                                             <i:Interaction.Triggers>
                                                 <i:EventTrigger EventName="MouseLeftButtonDown">
