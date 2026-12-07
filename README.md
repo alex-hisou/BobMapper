@@ -60,4 +60,4 @@ The BobMapper program includes the following programs within its installation:
 * Make sure every room is sealed.
 * Some textures will not display ingame. For any texture that does that, contact the developers.
 * You can right click with the Change Floor tool to rotate a floor tile.
-* Currently missing features include:  Dialogue editor, room shadow vfx, big buttons, cables
+* Currently missing features include:  Dialogue editor, room shadow vfx.
