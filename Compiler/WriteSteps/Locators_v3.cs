@@ -75,8 +75,10 @@ namespace BobMapper.Compiler.WriteSteps
             {
                 byte[] currentBytePathPoint = new byte[76];
                 PathPoint point = pathPoints[i];
-                FloatCoordinate pathPointCompileCoordinate = new(point.Coordinates, point.Rotation, false);
+                FloatCoordinate pathPointCompileCoordinate = new(point.Coordinates);
                 Array.Copy(pathPointCompileCoordinate.CompiledBytes, 0, currentBytePathPoint, 0, pathPointCompileCoordinate.CompiledBytes.Length);
+                byte[] compileRotation = FloatCoordinate.GetCoordinateDirectional(point.Rotation);
+                Array.Copy(compileRotation, 0, currentBytePathPoint, 8, compileRotation.Length);
                 currentBytePathPoint[16] = 0x05; //Path Point Header
                 Array.Copy(BitConverter.GetBytes(currentLocatorId), 0, currentBytePathPoint, 20, 4);
                 int connectFromId = 0;

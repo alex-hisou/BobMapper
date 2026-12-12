@@ -441,15 +441,15 @@ namespace BobMapper.Model
                     selectedObjectIndex = CurrentObjectCollection.CurrentWalls.IndexOf((Wall)sender);
                     CurrentSelections.SelectedWall = CurrentObjectCollection.CurrentWalls[selectedObjectIndex];
                     break;
-                case ObjectType.Prop: //Prop
+                case ObjectType.Prop:
                     selectedObjectIndex = CurrentObjectCollection.CurrentProps.IndexOf((Prop)sender);
                     CurrentSelections.SelectedProp = CurrentObjectCollection.CurrentProps[selectedObjectIndex];
                     break;
-                case ObjectType.NPC: //NPC
+                case ObjectType.NPC:
                     selectedObjectIndex = CurrentObjectCollection.CurrentNPCs.IndexOf((NPC)sender);
                     CurrentSelections.SelectedNPC = CurrentObjectCollection.CurrentNPCs[selectedObjectIndex];
                     break;
-                case ObjectType.PathPoint: //PathPoint
+                case ObjectType.PathPoint:
                     selectedObjectIndex = CurrentObjectCollection.CurrentPathPoints.IndexOf((PathPoint)sender);
                     CurrentSelections.SelectedPathPoint = CurrentObjectCollection.CurrentPathPoints[selectedObjectIndex];
                     break;
@@ -460,7 +460,7 @@ namespace BobMapper.Model
                     selectedObjectType = ObjectType.Floor;
                     */
                     break;
-                case ObjectType.Misc: //Misc
+                case ObjectType.Misc:
                     selectedObjectIndex = CurrentObjectCollection.CurrentMiscs.IndexOf((Misc)sender);
                     CurrentSelections.SelectedMisc = CurrentObjectCollection.CurrentMiscs[selectedObjectIndex];
                     break;
