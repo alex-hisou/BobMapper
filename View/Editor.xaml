@@ -857,6 +857,19 @@
                                             </i:EventTrigger>
                                         </i:Interaction.Triggers>
                                     </Ellipse>
+                                        <Line StrokeThickness="4" Stroke="Orange"
+                                              X1="0" Y1="0"
+                                              X2="10" Y2="0">
+                                            <Line.Visibility>
+                                                <MultiBinding Converter="{StaticResource SelectedObjectConvert}">
+                                                    <Binding/>
+                                                    <Binding Path="DataContext.CurrentSelections.SelectedPathPoint" RelativeSource="{RelativeSource AncestorType=ScrollViewer}"/>
+                                                </MultiBinding>
+                                            </Line.Visibility>
+                                            <Line.RenderTransform>
+                                                <RotateTransform Angle="{Binding Rotation}" CenterX="0" CenterY="0"/>
+                                            </Line.RenderTransform>
+                                        </Line>
                                         <Ellipse Width="10" Height="10" Stroke="Orange" Fill="Orange" IsHitTestVisible="False">
                                             <Ellipse.RenderTransform>
                                                 <TranslateTransform X="-5" Y="-5"/>
