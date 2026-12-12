@@ -121,8 +121,20 @@ namespace BobMapper.Model
             }
 		}
 
+        private bool miscRotateGizmoEnabled;
 
-		private bool miscGizmoEnabled;
+        public bool MiscRotateGizmoEnabled
+        {
+            get { return miscRotateGizmoEnabled; }
+            set
+            {
+                miscRotateGizmoEnabled = value;
+                OnPropertyChanged();
+            }
+        }
+
+
+        private bool miscGizmoEnabled;
 
 		public bool MiscGizmoEnabled
 		{
@@ -188,6 +200,9 @@ namespace BobMapper.Model
 					case MapManager.ObjectType.Loot:
 						LootRotateGizmoEnabled = true;
 						break;
+					case MapManager.ObjectType.Misc:
+						MiscRotateGizmoEnabled = true;
+						break;
 				}
 			}
 		}
@@ -205,6 +220,7 @@ namespace BobMapper.Model
 			NPCRotateGizmoEnabled = false;
 			PathPointRotateGizmoEnabled = false;
 			LootRotateGizmoEnabled = false;
+			MiscRotateGizmoEnabled = false;
 		}
 
 		//||||||||||||||||||||||||||||||||||||||||//
@@ -298,6 +314,12 @@ namespace BobMapper.Model
         public void LootRotateGizmoMoved(float angle)
         {
             CurrentSelections.SelectedLoot.Rotation -= angle;
+        }
+
+		[RelayCommand]
+		public void MiscRotateGizmoMoved(float angle)
+		{
+            CurrentSelections.SelectedMisc.Rotation -= angle;
         }
 
 

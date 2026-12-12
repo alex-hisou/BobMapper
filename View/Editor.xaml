@@ -305,6 +305,10 @@
                                             <TextBox Width="100" Height="20" Text="{Binding Coordinates.SnappedYPos, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" 
                                             PreviewTextInput="TextBox_PreviewTextInput"
                                                      PreviewKeyDown="TextBox_PreviewKeyDown"></TextBox>
+                                            <Label Width="170">Rotation</Label>
+                                            <TextBox Width="100" Height="20" Text="{Binding Rotation, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" 
+                                                PreviewTextInput="TextBox_PreviewTextInput"
+                                                PreviewKeyDown="TextBox_PreviewKeyDown"></TextBox>
                                             <Label Width="170">Asset</Label>
                                             <Image Source="{Binding Texture}" MaxHeight="100" MaxWidth="100"/>
                                             <Label Content="Type" Width="100"/>
@@ -914,7 +918,8 @@
                                     <Grid.RenderTransform>
                                         <TransformGroup>
                                             <ScaleTransform ScaleY="-1"/>
-                                        </TransformGroup>
+                                                <RotateTransform Angle="{Binding Rotation}"/>
+                                            </TransformGroup>
                                     </Grid.RenderTransform>
                                     <Image Source="{Binding Texture}">
                                         <i:Interaction.Triggers>
@@ -1062,6 +1067,18 @@
                             </uc:RotateGizmo.RenderTransform>
                         </uc:RotateGizmo>
                     </local:CenteringCanvas>
+                        <local:CenteringCanvas>
+                            <uc:RotateGizmo x:Name="MiscRotateGizmo" Visibility="{Binding CurrentGizmoData.MiscRotateGizmoEnabled, Converter={StaticResource BooleanToVisibilityConverter}}"
+                                    Canvas.Left="{Binding CurrentSelections.SelectedMisc.Coordinates.XPos}"
+                                    Canvas.Top="{Binding CurrentSelections.SelectedMisc.Coordinates.YPos}"
+                                    DragCommand="{Binding CurrentGizmoData.MiscRotateGizmoMovedCommand}" RenderTransformOrigin="0.5,0.5">
+                                <uc:RotateGizmo.RenderTransform>
+                                    <TransformGroup>
+                                        <RotateTransform Angle="{Binding CurrentSelections.SelectedMisc.Rotation}"/>
+                                    </TransformGroup>
+                                </uc:RotateGizmo.RenderTransform>
+                            </uc:RotateGizmo>
+                        </local:CenteringCanvas>
                         <local:CenteringCanvas>
                             <uc:RotateGizmo x:Name="LootRotateGizmo" Visibility="{Binding CurrentGizmoData.LootRotateGizmoEnabled, Converter={StaticResource BooleanToVisibilityConverter}}"
                             Canvas.Left="{Binding CurrentSelections.SelectedLoot.Coordinates.XPos}"

@@ -4,7 +4,7 @@ using System.Text.Json.Serialization;
 
 namespace BobMapper.Model.MapObjects
 {
-    public class Misc : INotifyPropertyChanged
+    public class Misc : INotifyPropertyChanged, ISinglePointObject
     {
         public enum MiscObjects
         {
@@ -23,7 +23,7 @@ namespace BobMapper.Model.MapObjects
         public MiscObjects Type
         {
             get { return type; }
-            set { type = value; SetMiscTexture(); 
+            set { type = value; Rotation = rotation; SetMiscTexture(); 
             }
         }
 
@@ -68,6 +68,23 @@ namespace BobMapper.Model.MapObjects
         {
             get { return texture; }
             set { texture = value; PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Texture))); }
+        }
+
+        private float rotation;
+
+        public float Rotation
+        {
+            get { return rotation; }
+            set
+            {
+                if (Type == MiscObjects.Spawn)
+                {
+                    rotation = value;
+                }
+                else { rotation = 0; }
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Rotation)));
+
+            }
         }
     }
 }

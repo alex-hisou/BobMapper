@@ -110,8 +110,9 @@ namespace BobMapper.Compiler.WriteSteps
                 byte[] currentByteMisc = new byte[76];
                 FloatCoordinate miscCompiledCoordinate = new(misc.Coordinates);
                 Array.Copy(miscCompiledCoordinate.CompiledBytes, 0, currentByteMisc, 0, miscCompiledCoordinate.CompiledBytes.Length);
-                currentByteMisc[14] = 0x80;
-                currentByteMisc[15] = 0x3F;
+                float offsetRotation = misc.Rotation + 90;
+                byte[] rotationbytes = FloatCoordinate.GetCoordinateDirectional(offsetRotation);
+                Array.Copy(rotationbytes, 0, currentByteMisc, 8, rotationbytes.Length);
                 currentByteMisc[16] = Convert.ToByte((int)misc.Type);
                 Array.Copy(BitConverter.GetBytes(currentLocatorId), 0, currentByteMisc, 20, 4);
                 byteMiscs.AddRange(currentByteMisc);
