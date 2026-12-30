@@ -12,7 +12,7 @@
     <Window.Resources>
         <Style x:Key="TooltipStyle">
             <Setter Property="TextBlock.TextDecorations" Value="Underline" />
-            <Setter Property="TextBlock.Foreground" Value="DarkBlue" />
+            <Setter Property="TextBlock.Foreground" Value="{DynamicResource Brush.ToolTipHighlight}" />
         </Style>
     </Window.Resources>
 
