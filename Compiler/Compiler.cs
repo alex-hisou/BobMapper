@@ -42,7 +42,7 @@ namespace BobMapper.Compiler
             List<Room> rooms = navMesh.rooms;
             output.AddRange(navMesh.navMeshOutput);
 
-            output.AddRange(RoomGeometry(rooms, width, height));
+            output.AddRange(RoomGeometry(rooms, width, height, map.mapProperties.RoomGeometryEnabled));
             output.AddRange(Zones(map.exitZones));
 
 
@@ -178,21 +178,19 @@ namespace BobMapper.Compiler
             return level_v2;
         }
 
-        private List<byte> RoomGeometry(List<Room> rooms, int width, int height)
+        private List<byte> RoomGeometry(List<Room> rooms, int width, int height, bool enable)
         {
             List<byte> roomGeometryBytes = new List<byte>();
             roomGeometryBytes.AddRange([0x0C, 0x00, 0x00, 0x00]); //SECTION HEAD
             byte[] roomGeometryText = Encoding.ASCII.GetBytes("RoomGeometry");
             roomGeometryBytes.AddRange(roomGeometryText);
-            /*
             if (!enable)
             {
                 byte[] emptyContent = new byte[8];
-                roomGeometry.AddRange(BitConverter.GetBytes(emptyContent.Length));
-                roomGeometry.AddRange(emptyContent);
-                return roomGeometry;
+                roomGeometryBytes.AddRange(BitConverter.GetBytes(emptyContent.Length));
+                roomGeometryBytes.AddRange(emptyContent);
+                return roomGeometryBytes;
             }
-            */
             List<byte> roomgeometryByteBuffer = new();
             //Technically should be count + 1 but because of some silly code, it isnt.
             //roomgeometryByteBuffer.AddRange(BitConverter.GetBytes(rooms.Count));
