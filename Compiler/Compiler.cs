@@ -5,6 +5,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using BobMapper.Compiler.WriteSteps;
+using BobMapper.Data;
 using BobMapper.Model;
 using BobMapper.Model.MapObjects;
 
@@ -16,6 +17,7 @@ namespace BobMapper.Compiler
         internal List<QueuedLocator> locatorQueue = new List<QueuedLocator>();
 
         internal List<CablePropDataBuffer> cablePropDataBuffer = new List<CablePropDataBuffer>();
+
         internal void Compile(Map map)
         {
             List<Wall> unsplitWalls = SplitWalls(map.walls);
@@ -29,16 +31,18 @@ namespace BobMapper.Compiler
             Items_v4 items_V4 = new(unsplitWalls, map.doors, map.props, map.loots, this);
             output.AddRange(items_V4.itemsOutput);
 
-            output.AddRange(Level_v2(map.mapProperties.Width / SnapCoordinate.FloorSize, map.mapProperties.Height / SnapCoordinate.FloorSize, map.mapProperties.Tileset));
+            int width = map.mapProperties.Width / SnapCoordinate.FloorSize;
+            int height = map.mapProperties.Height / SnapCoordinate.FloorSize;
+            output.AddRange(Level_v2(width, height, map.mapProperties.Tileset));
 
             Locators_v3 locators_V3 = new(map.npcs, map.pathPoints, map.miscs, this);
             output.AddRange(locators_V3.locatorsOutput);
 
-            NavMesh navMesh = new NavMesh(map.mapProperties.Width / SnapCoordinate.FloorSize, map.mapProperties.Height / SnapCoordinate.FloorSize, 
-                map.walls, map.doors, map.props, map.mapProperties.AutomaticExitZones);
+            NavMesh navMesh = new NavMesh(width, height, map.walls, map.doors, map.props, map.mapProperties.AutomaticExitZones);
+            List<Room> rooms = navMesh.rooms;
             output.AddRange(navMesh.navMeshOutput);
 
-            output.AddRange(RoomGeometry());
+            output.AddRange(RoomGeometry(rooms, width, height));
             output.AddRange(Zones(map.exitZones));
 
 
@@ -174,16 +178,29 @@ namespace BobMapper.Compiler
             return level_v2;
         }
 
-        private List<byte> RoomGeometry()
+        private List<byte> RoomGeometry(List<Room> rooms, int width, int height)
         {
-            List<byte> roomGeometry = new List<byte>();
-            roomGeometry.AddRange([0x0C, 0x00, 0x00, 0x00]); //SECTION HEAD
+            List<byte> roomGeometryBytes = new List<byte>();
+            roomGeometryBytes.AddRange([0x0C, 0x00, 0x00, 0x00]); //SECTION HEAD
             byte[] roomGeometryText = Encoding.ASCII.GetBytes("RoomGeometry");
-            roomGeometry.AddRange(roomGeometryText);
-            byte[] emptyContent = new byte[8];
-            roomGeometry.AddRange(BitConverter.GetBytes(emptyContent.Length));
-            roomGeometry.AddRange(emptyContent);
-            return roomGeometry;
+            roomGeometryBytes.AddRange(roomGeometryText);
+            /*
+            if (!enable)
+            {
+                byte[] emptyContent = new byte[8];
+                roomGeometry.AddRange(BitConverter.GetBytes(emptyContent.Length));
+                roomGeometry.AddRange(emptyContent);
+                return roomGeometry;
+            }
+            */
+            List<byte> roomgeometryByteBuffer = new();
+            //Technically should be count + 1 but because of some silly code, it isnt.
+            //roomgeometryByteBuffer.AddRange(BitConverter.GetBytes(rooms.Count));
+            roomgeometryByteBuffer.AddRange(Room.TrianglesAsBytes(rooms, width, height));
+            int sectionLength = Convert.ToInt32(roomgeometryByteBuffer.Count);
+            roomGeometryBytes.AddRange(BitConverter.GetBytes(sectionLength));
+            roomGeometryBytes.AddRange(roomgeometryByteBuffer);
+            return roomGeometryBytes;
         }
 
         private List<byte> Zones(List<ExitZone> exitZones)

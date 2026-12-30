@@ -10,7 +10,8 @@ namespace BobMapper.Compiler.WriteSteps
     internal class NavMesh
     {
         internal List<byte> navMeshOutput;
-        private const int navNodeLength = 26; 
+        private const int navNodeLength = 26;
+        internal List<Room> rooms;
         internal NavMesh(int width, int height, List<Wall> walls, List<Door> doors, List<Prop> props, bool autoOutside) 
         {
             navMeshOutput = new List<byte>();
@@ -28,7 +29,7 @@ namespace BobMapper.Compiler.WriteSteps
         private List<byte> NavMeshAsBytes(int width, int height, List<Wall> walls, List<Door> doors, List<Prop> props, bool autoOutside)
         {
             List<byte> navMeshBytes = new List<byte>();
-            List<Room> rooms = Room.GenerateRooms(walls, doors, autoOutside);
+            rooms = Room.GenerateRooms(walls, doors, autoOutside);
             //Maybe swap width and height?
             float startY = (float)height / -2;
             float endY = (float)height / 2;
@@ -78,10 +79,10 @@ namespace BobMapper.Compiler.WriteSteps
             }
             foreach (Door door in doors)
             {
-                if(isPointOnLine(door.Point1, door.Point2, navNodePos))
+                if (isPointOnLine(door.Point1, door.Point2, navNodePos))
                 {
                     objectCollision = 1;
-                    if(door.Locked || door.PermLocked)
+                    if (door.Locked || door.PermLocked)
                     {
                         lockedByDefault = 10;
                     }
@@ -92,6 +93,7 @@ namespace BobMapper.Compiler.WriteSteps
             int intRoomId = Room.GetPointRoomId(navNodePos.SnappedXPos, navNodePos.SnappedYPos, rooms, autoOutside);
             roomId = Convert.ToByte(intRoomId);
             return VariablesAsBytes(roomId, objectCollision, isNonWalkable, lockedByDefault);
+
         }
 
         private byte[] VariablesAsBytes(byte roomId, byte objectCollision, bool isWalkable, byte lockedByDefault)
