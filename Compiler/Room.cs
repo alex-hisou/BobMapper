@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using BobMapper.Model.MapObjects;
 using NetTopologySuite.Geometries;
 using NetTopologySuite.Operation.Polygonize;
+using NetTopologySuite.Triangulate.Polygon;
 
 namespace BobMapper.Compiler
 {
@@ -52,6 +53,100 @@ namespace BobMapper.Compiler
                 rooms.Add(room);
             }
             return rooms;
+        }
+        
+        //All this triangle bullshit has given me way too many headaches
+        //This is why there is such abysmal ai slop here. I am ashamed of myself
+        //One day I will rewrite this and repent my sins against god.
+        internal static List<List<Triangle>> GenerateTriangles(List<Room> rooms, int width, int height)
+        {
+            
+            GeometryFactory factory = new();
+            int minX = -width / 2;
+            int minY = -height / 2;
+            Geometry outside = factory.ToGeometry(new Envelope(minX, minX + width, minY, minY + height));
+            foreach (Room room in rooms)
+            {
+                outside = outside.Difference(room.Area);
+            }
+            List<List<Triangle>> groups = new();
+            groups.Add(GenerateAreaTriangles(outside));
+            groups.Add(new List<Triangle>());
+
+            foreach (Room room in rooms)
+            {
+                while (groups.Count <= room.Id)
+                    groups.Add(new List<Triangle>());
+                groups[room.Id] = GenerateAreaTriangles(room.Area);
+            }
+            return groups;
+        }
+
+        internal static List<Triangle> GenerateAreaTriangles(Geometry area)
+        {
+            List<Triangle> triangles = new();
+            if (area.IsEmpty)
+                return triangles;
+            Envelope bounds = area.EnvelopeInternal;
+            GeometryFactory factory = area.Factory;
+            bool AddTriangle(NetTopologySuite.Geometries.Coordinate a, 
+                NetTopologySuite.Geometries.Coordinate b, 
+                NetTopologySuite.Geometries.Coordinate c)
+            {
+                Polygon polygon = factory.CreatePolygon(
+                    new[] { a, b, c, a }
+                );
+                if (!area.Covers(polygon))
+                    return false;
+                triangles.Add(new Triangle(a, b, c));
+                return true;
+            }
+            for (int y = (int)Math.Floor(bounds.MinY);
+                 y < (int)Math.Ceiling(bounds.MaxY); y++)
+            {
+                for (int x = (int)Math.Floor(bounds.MinX);
+                     x < (int)Math.Ceiling(bounds.MaxX); x++)
+                {
+                    NetTopologySuite.Geometries.Coordinate a = new(x, y);
+                    NetTopologySuite.Geometries.Coordinate b = new(x + 1, y);
+                    NetTopologySuite.Geometries.Coordinate c = new(x + 1, y + 1);
+                    NetTopologySuite.Geometries.Coordinate d = new(x, y + 1);
+
+                    bool first = AddTriangle(a, c, d);
+                    bool second = AddTriangle(a, b, c);
+
+                    if (!first && !second)
+                    {
+                        AddTriangle(a, b, d);
+                        AddTriangle(d, b, c);
+                    }
+                }
+            }
+
+            return triangles;
+        }
+
+        internal static List<byte> TrianglesAsBytes( List<Room> rooms, int width, int height)
+        {
+            List<byte> triangleBytes = new();
+            var groups = GenerateTriangles(rooms, width, height);
+            triangleBytes.AddRange(BitConverter.GetBytes(groups.Count));
+            foreach (var triangles in groups)
+            {
+                triangleBytes.AddRange(BitConverter.GetBytes(triangles.Count));
+
+                foreach (Triangle triangle in triangles)
+                {
+                    triangleBytes.AddRange(BitConverter.GetBytes((float)triangle.P0.X));
+                    triangleBytes.AddRange(BitConverter.GetBytes((float)triangle.P0.Y));
+                    triangleBytes.AddRange(BitConverter.GetBytes((float)triangle.P1.X));
+                    triangleBytes.AddRange(BitConverter.GetBytes((float)triangle.P1.Y));
+                    triangleBytes.AddRange(BitConverter.GetBytes((float)triangle.P2.X));
+                    triangleBytes.AddRange(BitConverter.GetBytes((float)triangle.P2.Y));
+                }
+            }
+
+            return triangleBytes;
         }
 
         internal static int GetPointRoomId(float x, float y, List<Room> rooms, bool autoOutside)
