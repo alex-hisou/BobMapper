@@ -25,6 +25,8 @@ namespace BobMapper.ViewModel
             new("Add Misc tool", "M", ""),
             new("Add Door tool", "D", ""),
             new("Add Loot tool", "L", ""),
+            new("Draw Cable tool", "C", ""),
+            new("Delete last cable point", "Backspace", ""),
             new("Delete selected object", "Delete", ""),
             new("Zoom In", "+", "Shift"),
             new("Zoom Out", "-", "Shift"),
@@ -32,7 +34,11 @@ namespace BobMapper.ViewModel
             new("Camera pan", "Arrow keys", "Shift"),
             new("Reset camera pan", "C", "Shift"),
             new("Save map", "S", "Control"),
-            new("Compile map", "C", "Control")
+            new("Compile map", "C", "Control"),
+            new("Inject map", "I", "Control"),
+            new("Map properties", "P", "Control"),
+            new("Object list", "O", "Control"),
+            new("New map", "N", "Control")
         ];
 
         public class Shortcut

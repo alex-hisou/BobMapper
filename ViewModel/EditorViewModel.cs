@@ -372,6 +372,27 @@ namespace BobMapper.ViewModel
             PlaceObjectPreviewData.IsDragging = false;
         }
 
+        [RelayCommand]
+        public void OpenProperties()
+        {
+            MapPropertiesWindow mapPropertiesWindow = new(CurrentMapProperties, CurrentSelections);
+            mapPropertiesWindow.Show();
+        }
+
+        [RelayCommand]
+        public void OpenObjectList()
+        {
+            ObjectList objectListWindow = new(CurrentObjectCollection, CurrentSelections);
+            objectListWindow.Show();
+        }
+
+        [RelayCommand]
+        public void NewProjectDialog()
+        {
+            CreateMap createMap = new CreateMap();
+            createMap.Show();
+        }
+
         public bool CheckForChanges()
         {
             string mapFileString = File.ReadAllText(FileName);

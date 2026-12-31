@@ -73,12 +73,17 @@
             CommandParameter="{x:Static local:Tools.AddDoor}"/>
         <KeyBinding Key="L" Command="{Binding SelectToolCommand}"
             CommandParameter="{x:Static local:Tools.AddLoot}"/>
+        <KeyBinding Key="C" Command="{Binding SelectToolCommand}"
+            CommandParameter="{x:Static local:Tools.AddCable}"/>
         <KeyBinding Key="S" Command="{Binding SaveCommand}" Modifiers="Ctrl"
             CommandParameter="{StaticResource False}"/>
         <KeyBinding Key="C" Command="{Binding CompileCommand}" Modifiers="Ctrl"
             CommandParameter="{StaticResource True}"/>
         <KeyBinding Key="I" Command="{Binding InjectCommand}" Modifiers="Ctrl"
                     CommandParameter="{StaticResource False}"/>
+        <KeyBinding Key="P" Command="{Binding OpenPropertiesCommand}" Modifiers="Ctrl"/>
+        <KeyBinding Key="O" Command="{Binding OpenObjectListCommand}" Modifiers="Ctrl"/>
+        <KeyBinding Key="N" Command="{Binding NewProjectDialogCommand}" Modifiers="Ctrl"/>
         <KeyBinding Key="Backspace" Command="{Binding CurrentEditingInteractions.BackspaceCommand}"/>
     </Window.InputBindings>
 
