@@ -232,41 +232,72 @@ namespace BobMapper.ViewModel
 
         public void ClickEmpty(Coordinate placementPos)
         {
+            if(CurrentViewportData.MiddleMouseHold)
+            {
+                MoveMouse(placementPos);
+                return;
+            }
             if(PlaceObjectPreviewData.IsTwoPointVisible || CurrentSelections.SelectedTool == Tools.ChangeFloor)
             {
                 PlaceObjectPreviewData.IsDragging = true;
                 MoveMouse(placementPos);
                 return;
             }
-            float unsnappedX = (placementPos.XPos - CurrentViewportData.CameraX) / (float)CurrentViewportData.ZoomX;
-            float unsnappedY = (placementPos.YPos + CurrentViewportData.CameraY) / (float)CurrentViewportData.ZoomX;
-            placementPos = new(unsnappedX, unsnappedY);
+            double unsnappedX = (placementPos.XPos - CurrentViewportData.CameraX) / (float)CurrentViewportData.ZoomX;
+            double unsnappedY = (placementPos.YPos + CurrentViewportData.CameraY) / (float)CurrentViewportData.ZoomX;
+            placementPos = new((float)unsnappedX, (float)unsnappedY);
             CurrentEditingInteractions.HandleClickEmpty(placementPos);
+        }
+
+        public void MiddleMouse()
+        {
+            CurrentViewportData.MiddleMouseHold = true;
         }
 
         public void MoveMouse(Coordinate mousePos)
         {
+            if(CurrentViewportData.MiddleMouseHold)
+            {
+                double unsnappedX = (mousePos.XPos - CurrentViewportData.CameraX) / (float)CurrentViewportData.ZoomX;
+                double unsnappedY = (mousePos.YPos + CurrentViewportData.CameraY) / (float)CurrentViewportData.ZoomX;
+                SnapCoordinate snapCoordinate = SnapCoordinate.UnsnappedCoordinateFactory((float)unsnappedX, (float)unsnappedY);
+                if (CurrentViewportData.LastCoordinate is null)
+                {
+                    CurrentViewportData.LastCoordinate = snapCoordinate;
+                    return;
+                }
+                double deltaX = CurrentViewportData.LastCoordinate.SnappedXPos - snapCoordinate.SnappedXPos;
+                double deltaY = CurrentViewportData.LastCoordinate.SnappedYPos - snapCoordinate.SnappedYPos;
+                deltaX *= -3;
+                deltaY *= 3;
+                //Speed cap
+                //if(deltaX > 2)
+                //    deltaX = 2;
+                //if(deltaY > 2) 
+                //    deltaY = 2;
+                CurrentViewportData.ViewportMoveAction(deltaX, deltaY);
+            }
             if (CurrentSelections.SelectedTool == Tools.ChangeFloor && PlaceObjectPreviewData.IsDragging)
             {
-                float unsnappedX = (mousePos.XPos - CurrentViewportData.CameraX) / (float)CurrentViewportData.ZoomX;
-                float unsnappedY = (mousePos.YPos + CurrentViewportData.CameraY) / (float)CurrentViewportData.ZoomX;
-                float snappedX = (float)Math.Floor((double)(unsnappedX / 64));
-                float snappedY = (float)Math.Floor((double)(unsnappedY / 64));
-                SnapCoordinate snapCoordinate = new(snappedX, snappedY);
+                double unsnappedX = (mousePos.XPos - CurrentViewportData.CameraX) / (float)CurrentViewportData.ZoomX;
+                double unsnappedY = (mousePos.YPos + CurrentViewportData.CameraY) / (float)CurrentViewportData.ZoomX;
+                double snappedX = Math.Floor(unsnappedX / 64);
+                double snappedY = Math.Floor(unsnappedY / 64);
+                SnapCoordinate snapCoordinate = new((float)snappedX, (float)snappedY);
                 SetFloor(snapCoordinate);
             }
             if (PlaceObjectPreviewData.IsTwoPointVisible)
             {
-                float unsnappedX = (mousePos.XPos - CurrentViewportData.CameraX) / (float)CurrentViewportData.ZoomX;
-                float unsnappedY = (mousePos.YPos + CurrentViewportData.CameraY) / (float)CurrentViewportData.ZoomX;
-                SnapCoordinate snapCoordinate = SnapCoordinate.UnsnappedCoordinateFactory(unsnappedX, unsnappedY);
+                double unsnappedX = (mousePos.XPos - CurrentViewportData.CameraX) / (float)CurrentViewportData.ZoomX;
+                double unsnappedY = (mousePos.YPos + CurrentViewportData.CameraY) / (float)CurrentViewportData.ZoomX;
+                SnapCoordinate snapCoordinate = SnapCoordinate.UnsnappedCoordinateFactory((float)unsnappedX, (float)unsnappedY);
                 PlaceObjectPreviewData.HandleTwoPointMouseMove(snapCoordinate);
             }
             if(PlaceObjectPreviewData.IsSinglePointVisible)
             {
-                float unsnappedX = (mousePos.XPos - CurrentViewportData.CameraX) / (float)CurrentViewportData.ZoomX;
-                float unsnappedY = (mousePos.YPos + CurrentViewportData.CameraY) / (float)CurrentViewportData.ZoomX;
-                SnapCoordinate snapCoordinate = SnapCoordinate.UnsnappedCoordinateFactory(unsnappedX, unsnappedY);
+                double unsnappedX = (mousePos.XPos - CurrentViewportData.CameraX) / (float)CurrentViewportData.ZoomX;
+                double unsnappedY = (mousePos.YPos + CurrentViewportData.CameraY) / (float)CurrentViewportData.ZoomX;
+                SnapCoordinate snapCoordinate = SnapCoordinate.UnsnappedCoordinateFactory((float)unsnappedX, (float)unsnappedY);
                 PlaceObjectPreviewData.HandleSinglePointMouseMove(snapCoordinate);
             }
         }
@@ -298,6 +329,11 @@ namespace BobMapper.ViewModel
         [RelayCommand]
         public void ReleaseMouse()
         {
+            if (CurrentViewportData.MiddleMouseHold)
+            {
+                CurrentViewportData.MiddleMouseHold = false;
+                CurrentViewportData.LastCoordinate = null;
+            }
             if (CurrentSelections.SelectedTool == Tools.ChangeFloor)
             {
                 PlaceObjectPreviewData.IsDragging = false;
@@ -429,6 +465,8 @@ namespace BobMapper.ViewModel
                 }
                 FileDialogService fileDialogService = new FileDialogService();
                 string destination = fileDialogService.LoadFileDialog(filter);
+                if(string.IsNullOrEmpty(destination))
+                    return;
                 Injector injector = new(destination, tempLevFile, CurrentMapProperties, buildApk, false, e.Chapter, e.Level);
                 if (!injector.Success)
                 {

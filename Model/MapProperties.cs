@@ -54,6 +54,15 @@ namespace BobMapper.Model
             }
         }
 
+        private bool roomGeometryEnabled;
+
+        public bool RoomGeometryEnabled
+        {
+            get { return roomGeometryEnabled; }
+            set { roomGeometryEnabled = value; OnPropertyChanged(); }
+        }
+
+
         private double apartmentHeight;
 
         public double ApartmentHeight
@@ -109,6 +118,7 @@ namespace BobMapper.Model
             IsNightTime = false;
             ApartmentHeight = 1.0;
             AutomaticExitZones = true;
+            RoomGeometryEnabled = true;
         }
 
         [JsonConstructor]

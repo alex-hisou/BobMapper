@@ -211,7 +211,7 @@
             </Menu>
             <StackPanel DockPanel.Dock="Right" Width="300" Height="auto" HorizontalAlignment="Right" Background="{DynamicResource Brush.BackgroundSecondary}">
                 <StackPanel Orientation="Horizontal">
-                    <Expander IsExpanded="True">
+                    <Expander IsExpanded="True" Header="Layers">
                         <WrapPanel Orientation="Horizontal" Width="300">
                             <CheckBox Content="Walls" IsChecked="{Binding CurrentLayerData.WallsVisible}" Margin="10,5,10,10" Width="80"/>
                             <CheckBox Content="Props" IsChecked="{Binding CurrentLayerData.PropsVisible}" Margin="10,5,10,10" Width="80"/>
@@ -224,12 +224,11 @@
                             <CheckBox Content="Cables" IsChecked="{Binding CurrentLayerData.CablesVisible}" Margin="10,5,10,10" Width="80"/>
                         </WrapPanel>
                     </Expander>
-                    <Label>Layers</Label>
                 </StackPanel>
                 <Separator Foreground="Black"></Separator>
 
                 <StackPanel Orientation="Horizontal">
-                    <Expander IsExpanded="True">
+                    <Expander IsExpanded="True" Header="Properties">
                         <WrapPanel Orientation="Horizontal">
                             <ContentControl Content="{Binding CurrentSelections.SelectedProp}">
                                 <ContentControl.Resources>
@@ -483,11 +482,10 @@
                             </ContentControl>
                         </WrapPanel>
                     </Expander>
-                    <Label>Properties</Label>
                 </StackPanel>
                 <Separator Foreground="Black"/>
                 <StackPanel Orientation="Horizontal">
-                    <Expander IsExpanded="True">
+                    <Expander IsExpanded="True" Header="Asset Gallery">
                         <WrapPanel Orientation="Horizontal" Width="300">
                             <Label Width="170">Selected Texture</Label>
                             <Border BorderBrush="Black" BorderThickness="1">
@@ -519,13 +517,12 @@
                             </ScrollViewer>
                         </WrapPanel>
                     </Expander>
-                    <Label>Asset Gallery</Label>
                 </StackPanel>
             </StackPanel>
             <!-- BAD CANVAS CODE AHEAD -->
             <ScrollViewer HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden" HorizontalContentAlignment="Center"
                           VerticalContentAlignment="Center" Background="{DynamicResource Brush.Canvas}" Focusable="False"
-                          PreviewMouseLeftButtonDown="ClickEmpty" MouseMove="MoveMouse" x:Name="ScrollPlane">
+                          PreviewMouseLeftButtonDown="ClickEmpty" MouseDown="MiddleMouse" MouseUp="MiddleMouseUp" PreviewMouseWheel="ScrollPlane_ScrollChanged" MouseMove="MoveMouse" x:Name="ScrollPlane">
                 <i:Interaction.Triggers>
                     <i:EventTrigger EventName="MouseLeftButtonUp">
                         <i:InvokeCommandAction Command="{Binding ReleaseMouseCommand}"/>

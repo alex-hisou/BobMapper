@@ -237,4 +237,8 @@
         <Setter Property="Background" Value="{DynamicResource Brush.WindowBackground}"/>
         <Setter Property="Foreground" Value="{DynamicResource Brush.Text}"/>
     </Style>
+    <Style TargetType="{x:Type ToolTip}">
+        <Setter Property="Background" Value="{DynamicResource Brush.WindowBackground}"/>
+        <Setter Property="Foreground" Value="{DynamicResource Brush.Text}"/>
+    </Style>
 </ResourceDictionary>
