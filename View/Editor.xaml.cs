@@ -94,6 +94,28 @@ namespace BobMapper
             }
         }
 
+        private void MiddleMouse(object sender, MouseEventArgs e)
+        {
+            if (DataContext is EditorViewModel editorViewModel)
+            {
+                if (e.MiddleButton == MouseButtonState.Pressed)
+                {
+                    editorViewModel.MiddleMouse();
+                }
+            }
+        }
+
+        private void MiddleMouseUp(object sender, MouseEventArgs e)
+        {
+            if (e.MiddleButton == MouseButtonState.Released)
+            {
+                if (DataContext is EditorViewModel editorViewModel)
+                {
+                    editorViewModel.ReleaseMouse();
+                }
+            }
+        }
+
         private void TryClose(object sender, CancelEventArgs e)
         {
             if (DataContext is EditorViewModel editorViewModel)
@@ -244,6 +266,19 @@ namespace BobMapper
                 FileName = uri.AbsoluteUri,
                 UseShellExecute = true
             });
+        }
+
+        private void ScrollPlane_ScrollChanged(object sender, MouseWheelEventArgs e)
+        {
+            var vm = (EditorViewModel)DataContext;
+            if (e.Delta > 0)
+            {
+                vm.CurrentViewportData.ScaleViewport("In");
+            }
+            else if (e.Delta < 0)
+            {
+                vm.CurrentViewportData.ScaleViewport("Out");
+            }
         }
     }
 }

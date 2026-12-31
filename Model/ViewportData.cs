@@ -11,25 +11,25 @@ namespace BobMapper.Model
 {
     internal partial class ViewportData : INotifyPropertyChanged
     {
-        private int viewOffsetX;
+        private double viewOffsetX;
 
-        public int ViewOffsetX
+        public double ViewOffsetX
         {
             get { return viewOffsetX; }
             set { viewOffsetX = value; OnPropertyChanged(); }
         }
 
-        private int viewOffsetY;
+        private double viewOffsetY;
 
-        public int ViewOffsetY
+        public double ViewOffsetY
         {
             get { return viewOffsetY; }
             set { viewOffsetY = value; OnPropertyChanged(); }
         }
 
-        private int cameraX;
+        private double cameraX;
 
-        public int CameraX
+        public double CameraX
         {
             get { return cameraX; }
             set { cameraX = value;
@@ -37,7 +37,7 @@ namespace BobMapper.Model
             }
         }
 
-        private int cameraY;
+        private double cameraY;
 
         public event PropertyChangedEventHandler PropertyChanged;
 
@@ -46,7 +46,7 @@ namespace BobMapper.Model
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
 
-        public int CameraY
+        public double CameraY
         {
             get { return cameraY; }
             set { cameraY = value;
@@ -85,28 +85,52 @@ namespace BobMapper.Model
             }
         }
 
+        private bool middleMouseHold;
+
+        public bool MiddleMouseHold
+        {
+            get { return middleMouseHold; }
+            set { middleMouseHold = value; OnPropertyChanged(); }
+        }
+
+
         [RelayCommand]
         internal void MoveViewport(string direction)
         {
             switch (direction)
             {
                 case "Up":
-                    CameraY += 64;
+                    ViewportMoveAction(0, 64);
                     break;
                 case "Right":
-                    CameraX -= 64;
+                    ViewportMoveAction(-64, 0);
                     break;
                 case "Down":
-                    CameraY -= 64;
+                    ViewportMoveAction(0, -64);
                     break;
                 case "Left":
-                    CameraX += 64;
+                    ViewportMoveAction(64, 0);
                     break;
                 case "Reset":
                     CameraX = 0;
                     CameraY = 0;
                     break;
             }
+        }
+
+        private SnapCoordinate lastCoordinate;
+
+        public SnapCoordinate LastCoordinate
+        {
+            get { return lastCoordinate; }
+            set { lastCoordinate = value; }
+        }
+
+
+        internal void ViewportMoveAction(double deltaX, double deltaY)
+        {
+            CameraX += deltaX;
+            CameraY += deltaY;
         }
 
         [RelayCommand]
